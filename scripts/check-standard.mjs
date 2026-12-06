@@ -44,7 +44,7 @@ for (const [level, list] of [['required', manifest.required], ['recommended', ma
     const text = read(entry.path);
     const alsoRequired = level === 'recommended' && manifest.required.some((r) => r.path === entry.path);
     if (text === null && alsoRequired) continue; // already reported as required
-    if (entry.copyOf && isStandardItself) continue; // the standard holds the original
+    if (isStandardItself && (entry.copyOf || entry.contains === '@docs/STANDARD.md')) continue; // the standard holds the original
     if (text === null) {
       const how = entry.copyOf ? `missing; copy it with --sync` : entry.template ? `missing; template: ${entry.template}` : 'missing';
       add(level, entry.path, false, how);
