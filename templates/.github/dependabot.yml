@@ -1,0 +1,12 @@
+# Keeps GitHub Actions (pinned in .github/workflows) and package dependencies up to date.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  # Add the repository's package ecosystem, for example:
+  # - package-ecosystem: npm   # also covers pnpm
+  #   directory: /
+  #   schedule:
+  #     interval: weekly

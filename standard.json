@@ -1,0 +1,8 @@
+{
+  "$schema": "./standard.schema.json",
+  "standard": "1",
+  "commands": {
+    "verify": "node --test scripts/ && node scripts/check-standard.mjs ."
+  },
+  "sensitivePaths": [".github/workflows/", "scripts/", "standard.manifest.json", "standard.schema.json", "STANDARD.md"]
+}
