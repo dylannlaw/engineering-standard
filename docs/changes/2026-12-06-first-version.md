@@ -14,6 +14,7 @@ A public repository can't call a workflow in a private one, and copies of the ch
 - **A verbatim copy in each repository** (`docs/STANDARD.md`) rather than a link, so agents without web access still read it and `CLAUDE.md` can import it. The check warns (doesn't fail) when the copy is out of date, so a change here doesn't break every repository's CI at once; `--sync` updates it.
 - **The check warns when a repository doesn't call the shared workflow**, so a local copy of the check stands out.
 - Options not picked: a link only (agents may not follow it); a git submodule (awkward in CI and for contributors); copying the script into each repository (drifts).
+- **Latest versions:** a new rule that added or upgraded dependencies use the latest stable release, checked in the registry rather than remembered, with the newest compatible version (and the reason) as the fallback. Dylan asked for it so agents stop installing stale versions.
 - `docs/WORKFLOW.md` is no longer required: the flow is in `STANDARD.md`.
 - `.claude/settings.json` left out of the templates: it points at the private plugin and would reveal its repository's name in public repositories.
 
