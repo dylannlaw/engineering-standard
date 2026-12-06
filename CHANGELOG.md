@@ -7,6 +7,6 @@ Repositories call the reusable workflow at the major tag (`@v1`). A breaking cha
 - First public version, moved from the private `dylannlaw/agent-skills` (devkit 1.2.0): `STANDARD.md`, the templates, `standard.manifest.json`, `standard.schema.json`, `scripts/check-standard.mjs` and the reusable `standard-check.yml`.
 - New: each repository keeps a verbatim copy of the standard in `docs/STANDARD.md`, and its `AGENTS.md` holds only what is specific to it. `--sync` writes the copy; the check warns when it is out of date.
 - New: the check warns when a repository doesn't call the shared workflow, so a local copy of the check is visible.
-- New rule in `STANDARD.md`: install the latest stable version of a package, library, tool or action, looked up in the registry; the newest compatible version, with the reason in the change note, when the latest doesn't fit.
+- New rule in `STANDARD.md`: install the latest stable version of a package, library, tool, runtime or action (runtimes on the newest LTS line, such as Node 26, set in one place CI reads), looked up in the registry; the newest compatible version, with the reason in the change note, when the latest doesn't fit.
 - Removed from the required files: `docs/WORKFLOW.md` (the flow is now in `STANDARD.md`). Repositories may keep their own.
 - Removed from the templates: `.claude/settings.json`, which belongs to the private plugin.
