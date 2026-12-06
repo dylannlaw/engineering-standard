@@ -1,0 +1,12 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dylannlaw/engineering-standard/v1/standard.schema.json",
+  "standard": "1",
+  "commands": {
+    "verify": "<one command that runs everything CI runs>",
+    "build": "<optional build command>",
+    "uiCheck": "<optional: how to look at a UI change>",
+    "formatFile": ["<optional formatter, the edited file is appended>"],
+    "formatExtensions": [".ts", ".tsx"]
+  },
+  "sensitivePaths": ["<paths that always get the planned lane and a large-model review>"]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/dylannlaw/engineering-standard/v1/standard.schema.json",
+  "title": "standard.json",
+  "description": "Per-repository settings for the shared engineering standard (dylannlaw/engineering-standard).",
+  "type": "object",
+  "required": ["standard", "commands"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "standard": { "type": "string", "description": "Major version of the standard this repository follows." },
+    "commands": {
+      "type": "object",
+      "required": ["verify"],
+      "properties": {
+        "verify": { "type": "string", "description": "One command that runs everything CI runs." },
+        "build": { "type": "string" },
+        "uiCheck": { "type": "string", "description": "How to look at a UI change (a command or plain instructions)." },
+        "formatFile": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 1,
+          "description": "Formatter run on each file an agent edits; the file path is appended as the last argument."
+        },
+        "formatExtensions": { "type": "array", "items": { "type": "string", "pattern": "^\\." } }
+      },
+      "additionalProperties": { "type": "string" }
+    },
+    "sensitivePaths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paths that always get the planned lane and a review of the whole diff."
+    }
+  },
+  "additionalProperties": false
+}

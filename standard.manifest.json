@@ -1,0 +1,67 @@
+{
+  "version": "1",
+  "required": [
+    {
+      "path": "AGENTS.md",
+      "template": "templates/AGENTS.md",
+      "contains": "docs/STANDARD.md"
+    },
+    {
+      "path": "CLAUDE.md",
+      "template": "templates/CLAUDE.md",
+      "contains": "@AGENTS.md"
+    },
+    {
+      "path": "README.md"
+    },
+    {
+      "path": "SECURITY.md",
+      "template": "templates/SECURITY.md"
+    },
+    {
+      "path": "standard.json",
+      "template": "templates/standard.json"
+    },
+    {
+      "path": "docs/README.md",
+      "template": "templates/docs/README.md"
+    },
+    {
+      "path": "docs/STANDARD.md",
+      "copyOf": "STANDARD.md"
+    },
+    {
+      "path": "docs/plans/TEMPLATE.md",
+      "template": "templates/docs/plans/TEMPLATE.md"
+    },
+    {
+      "path": "docs/changes/TEMPLATE.md",
+      "template": "templates/docs/changes/TEMPLATE.md"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "template": "templates/.github/pull_request_template.md"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "template": "templates/.github/CODEOWNERS"
+    },
+    {
+      "path": ".github/dependabot.yml",
+      "template": "templates/.github/dependabot.yml"
+    }
+  ],
+  "recommended": [
+    {
+      "path": "CLAUDE.md",
+      "contains": "@docs/STANDARD.md"
+    }
+  ],
+  "workflows": {
+    "require": [
+      "permissions:",
+      "concurrency:"
+    ],
+    "callsShared": "dylannlaw/engineering-standard/.github/workflows/standard-check.yml"
+  }
+}

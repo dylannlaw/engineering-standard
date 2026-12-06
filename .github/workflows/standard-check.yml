@@ -1,0 +1,52 @@
+# Reusable workflow: checks the calling repository against the standard.
+# Call it from another repository with:
+#   jobs:
+#     standard:
+#       uses: dylannlaw/engineering-standard/.github/workflows/standard-check.yml@v1
+name: Standard check
+
+on:
+  workflow_call:
+    inputs:
+      standard-ref:
+        description: Version of engineering-standard to check against (a tag or branch).
+        type: string
+        default: v1
+      warn-only:
+        description: Report gaps without failing the job (useful while adopting the standard).
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Follows the shared standard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check out engineering-standard
+        uses: actions/checkout@v7
+        with:
+          repository: dylannlaw/engineering-standard
+          ref: ${{ inputs.standard-ref }}
+          path: .engineering-standard
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Run the check
+        env:
+          WARN_ONLY: ${{ inputs.warn-only }}
+        run: |
+          node .engineering-standard/scripts/check-standard.mjs . || {
+            if [ "$WARN_ONLY" = "true" ]; then
+              echo "::warning::This repository does not fully follow the standard yet (warn-only mode)."
+            else
+              exit 1
+            fi
+          }
