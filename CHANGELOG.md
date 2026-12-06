@@ -2,6 +2,10 @@
 
 Repositories call the reusable workflow at the major tag (`@v1`). A breaking change to `standard.manifest.json`, `standard.schema.json` or the copied `STANDARD.md` contract is a new major version, and the old tag keeps working.
 
+## Unreleased
+
+- The `standard.yml` template has `workflow_dispatch:`, so a failed run can be started by hand. Repositories that already adopted it can add the line. The `v1` tag is annotated; major tags are created that way.
+
 ## 1.0.0 (2026-12-06)
 
 - First public version, moved from the private `dylannlaw/agent-skills` (devkit 1.2.0): `STANDARD.md`, the templates, `standard.manifest.json`, `standard.schema.json`, `scripts/check-standard.mjs` and the reusable `standard-check.yml`.
