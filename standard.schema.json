@@ -29,6 +29,12 @@
       "type": "array",
       "items": { "type": "string" },
       "description": "Paths that always get the planned lane and a review of the whole diff."
+    },
+    "records": {
+      "type": "string",
+      "enum": ["docs", "none"],
+      "default": "docs",
+      "description": "Where agents keep plans and change notes. docs (the default): in docs/plans/ and docs/changes/, committed. none: kept out of the repository; the change note goes in the pull request description."
     }
   },
   "additionalProperties": false

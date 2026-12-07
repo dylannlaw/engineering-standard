@@ -18,7 +18,7 @@ Every change here runs in other repositories, so treat all of it as sensitive: e
 ## Verify
 
 ```sh
-node --test scripts/ && node scripts/check-standard.mjs .
+node --test "scripts/*.test.mjs" && node scripts/check-standard.mjs .
 ```
 
 Then run the check against a real repository that follows the standard, with and without `--sync`, and say in the change note which one.

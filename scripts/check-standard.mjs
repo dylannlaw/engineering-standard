@@ -71,6 +71,9 @@ if (std !== null) {
     if (parsed.sensitivePaths !== undefined && !Array.isArray(parsed.sensitivePaths)) {
       add('required', 'standard.json: sensitivePaths', false, 'must be an array of paths');
     }
+    if (parsed.records !== undefined && parsed.records !== 'docs' && parsed.records !== 'none') {
+      add('required', 'standard.json: records', false, 'must be "docs" or "none"');
+    }
   } catch (e) {
     add('required', 'standard.json', false, `invalid JSON: ${e.message}`);
   }
