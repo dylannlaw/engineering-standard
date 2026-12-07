@@ -4,6 +4,7 @@ Repositories call the reusable workflow at the major tag (`@v1`). A breaking cha
 
 ## Unreleased
 
+- New: `scripts/adopt.mjs` copies the standard's missing files into a new or existing repository (`--dry-run`, `--json`) and lists the `<placeholders>` left to fill. It never overwrites a file. The README's adopt steps use it.
 - The `standard.yml` template has `workflow_dispatch:`, so a failed run can be started by hand. Repositories that already adopted it can add the line. The `v1` tag is annotated; major tags are created that way.
 
 ## 1.0.0 (2026-12-06)
