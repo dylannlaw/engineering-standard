@@ -100,6 +100,32 @@ test('a placeholder verify command fails', () => {
   assert.equal(item(res, 'standard.json: commands.verify').ok, false);
 });
 
+test('records may be "docs", "none" or absent', () => {
+  for (const records of ['docs', 'none', undefined]) {
+    const dir = adoptedRepo();
+    run(dir, '--sync');
+    const file = path.join(dir, 'standard.json');
+    const std = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (records === undefined) delete std.records; else std.records = records;
+    fs.writeFileSync(file, JSON.stringify(std));
+    const res = run(dir);
+    assert.equal(res.code, 0, `records: ${records}`);
+    assert.equal(item(res, 'standard.json: records'), undefined);
+  }
+});
+
+test('any other records value fails', () => {
+  const dir = adoptedRepo();
+  run(dir, '--sync');
+  const file = path.join(dir, 'standard.json');
+  const std = JSON.parse(fs.readFileSync(file, 'utf8'));
+  std.records = 'doc';
+  fs.writeFileSync(file, JSON.stringify(std));
+  const res = run(dir);
+  assert.equal(res.code, 1);
+  assert.match(item(res, 'standard.json: records').detail, /"docs" or "none"/);
+});
+
 test('this repository passes its own check', () => {
   const res = run(root);
   assert.equal(res.code, 0, JSON.stringify(res.results.filter((r) => !r.ok)));
