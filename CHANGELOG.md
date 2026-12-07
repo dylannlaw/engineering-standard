@@ -5,6 +5,7 @@ Repositories call the reusable workflow at the major tag (`@v1`). A breaking cha
 ## Unreleased
 
 - New optional `records` field in `standard.json`: `docs` (the default) keeps plans and change notes in `docs/`; `none` keeps them out of the repository, and the change note goes in the pull request description. The check fails on any other value. Not breaking: repositories that already adopted the standard need no change. This becomes 1.1.0 when released; the owner moves `v1` after review.
+- The tests run with `node --test "scripts/*.test.mjs"` (in `standard.json`, CI and `AGENTS.md`). `node --test scripts/` fails on Node 22 and later before any test runs.
 - The `standard.yml` template has `workflow_dispatch:`, so a failed run can be started by hand. Repositories that already adopted it can add the line. The `v1` tag is annotated; major tags are created that way.
 
 ## 1.0.0 (2026-12-06)
