@@ -11,7 +11,7 @@ Every change here runs in other repositories, so treat all of it as sensitive: e
 - **Agent-neutral and private-free.** Nothing here may need a particular agent, plugin or private repository. It is public: no personal data, no links to private repositories.
 - **No dependencies.** Scripts use Node 18+ built-ins only.
 - **The workflow stays safe to call:** `permissions: contents: read`, no secrets, no input passed to a shell unquoted, actions pinned to a major version that Dependabot keeps current.
-- **The script only reads inside the repository it checks**, and `--sync` only writes the files the manifest names, inside it.
+- **The scripts stay inside the repository they work on.** `check-standard.mjs` only reads there, and `--sync` only writes the files the manifest names. `adopt.mjs` only writes files that are missing, inside it, never through a symlink, and never overwrites one.
 - **Templates are starting points.** Anything a repository must rewrite is marked `<like this>`.
 - **Versioning:** `CHANGELOG.md` gets an entry for every change. A breaking change to the manifest, the schema or what `STANDARD.md` requires is a new major version (`v2`); move `v1` only to a reviewed, non-breaking commit on `main`. Create major tags as annotated tags: a lightweight `v1` made every caller fail at startup.
 
